@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Student Result</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        .student-details {
+            background: #f1f4ff;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            margin: 15px 0;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5366d8;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .message {
+            color: red;
+            margin-bottom: 15px;
+        }
+        .error-popup {
+            background: rgba(220, 53, 69, 0.12);
+            border: 1px solid #dc3545;
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #dc3545;
+        }
+
+        .error-popup button {
+            margin-top: 12px;
+            background: #dc3545;
+            padding: 8px 20px;
+        }
+
+        .success {
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Upload Student Result</h2>
+
+    <div class="student-details">
+        <p><strong>Student Name:</strong>
+            <span th:text="${student.studentName}"></span>
+        </p>
+
+        <p><strong>Class:</strong>
+            <span th:text="${student.studentClass}"></span>
+        </p>
+
+        <p><strong>Roll Number:</strong>
+            <span th:text="${student.rollNumber}"></span>
+        </p>
+    </div>
+
+    <div class="error-popup" th:if="${error}">
+        <h3>⚠️ Upload Failed!</h3>
+
+        <p th:text="${error}"></p>
+
+        <button type="button"
+                onclick="this.parentElement.style.display='none'">
+            OK
+        </button>
+    </div>
+
+    <p class="success" th:if="${success}" th:text="${success}"></p>
+
+    <form th:action="@{/admin/results/upload/{id}(id=${student.id})}"
+          method="post"
+          enctype="multipart/form-data">
+
+        <label><strong>Select Result File:</strong></label>
+
+        <input type="file" name="file"
+               accept=".pdf,.jpg,.jpeg,.png" required>
+
+        <button type="submit">Upload Result</button>
+
+    </form>
+
+    <a href="/admin/students" class="back-btn">
+        ← Back to Student Management
+    </a>
+
+</div>
+
+</body>
+</html>

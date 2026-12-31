@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Students - BBSK</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f5fb;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 22px 30px;
+        }
+
+        .header h2 {
+            margin: 0;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .top-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .add-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .table-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #f0efff;
+            color: #5145a5;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            color: #667eea;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>BBSK - Student Management</h2>
+</div>
+
+<div class="container">
+
+    <div class="top-section">
+        <h2>Manage Students</h2>
+
+        <a th:href="@{/admin/students/add}" class="add-btn">
+            + Add Student
+        </a>
+    </div>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+            <tr>
+                <th>Student ID</th>
+                <th>Student Name</th>
+                <th>Class</th>
+                <th>Roll Number</th>
+                <th>Contact</th>
+                <th>Actions</th>
+                <th>Result</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:if="${#lists.isEmpty(students)}">
+                <td colspan="6" style="text-align:center;">
+                    No student records available.
+                </td>
+            </tr>
+
+            <tr th:each="student : ${students}">
+                <td th:text="${student.id}"></td>
+                <td th:text="${student.studentName}"></td>
+                <td th:text="${student.studentClass}"></td>
+                <td th:text="${student.rollNumber}"></td>
+                <td th:text="${student.contact}"></td>
+
+
+                <td>
+                    <div style="display: flex; align-items: center; gap: 12px;">
+
+                        <a th:href="@{/admin/students/edit/{id}(id=${student.id})}"
+                           style="background: #667eea;
+                  color: white;
+                  padding: 8px 14px;
+                  border-radius: 5px;
+                  text-decoration: none;">
+                            Edit
+                        </a>
+
+
+                        <form th:action="@{/admin/students/delete/{id}(id=${student.id})}"
+                              method="post"
+                              style="margin: 0;"
+                              onsubmit="return confirm('Are you sure you want to delete this student?');">
+
+                            <button type="submit"
+                                    style="background: #e74c3c;
+                           color: white;
+                           padding: 8px 14px;
+                           border: none;
+                           border-radius: 5px;
+                           cursor: pointer;">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </div>
+                </td>
+                <td>
+                    <a th:href="@{/admin/results/upload/{id}(id=${student.id})}"
+                       style="background: #28a745;
+              color: white;
+              padding: 8px 14px;
+              border-radius: 5px;
+              text-decoration: none;">
+                        Upload Result
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <a href="/admin/dashboard" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Student - BBSK</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f3fb;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            background: #6040c5;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            margin-top: 25px;
+            cursor: pointer;
+        }
+
+        .back {
+            background: #777;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Edit Student Details</h2>
+
+    <form th:action="@{/admin/students/update}"
+          th:object="${student}"
+          method="post">
+
+        <input type="hidden" th:field="*{id}">
+
+        <label>Student Name</label>
+        <input type="text" th:field="*{studentName}" required>
+
+        <label>Class</label>
+        <input type="text" th:field="*{studentClass}" required>
+
+        <label>Roll Number</label>
+        <input type="text" th:field="*{rollNumber}" required>
+
+        <label>Contact Number</label>
+        <input type="text" th:field="*{contact}" required>
+
+        <button type="submit">Update Student</button>
+
+        <button type="button"
+                class="back"
+                onclick="window.location.href='/admin/students'">
+            Back
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

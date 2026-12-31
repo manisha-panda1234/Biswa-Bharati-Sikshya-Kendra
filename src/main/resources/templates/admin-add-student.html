@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student - BBSK</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .save-btn {
+            background: #5b3cc4;
+            color: white;
+        }
+
+        .back-btn {
+            background: #777;
+            color: white;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Student Registration Form</h2>
+
+    <form th:action="@{/admin/students/save}"
+          th:object="${student}"
+          method="post">
+
+        <label>Student Name</label>
+        <input type="text"
+               name="studentName"
+               placeholder="Enter student name"
+               minlength="2"
+               maxlength="50"
+               pattern="[A-Za-z ]+"
+               title="Please enter a valid name using letters only"
+               required>
+
+        <span th:if="${#fields.hasErrors('studentName')}"
+              th:errors="*{studentName}"
+              style="color: red;">
+        </span>
+
+        <label>Class</label>
+        <input type="number"
+               name="studentClass"
+               placeholder="Enter class (1-10)"
+               min="1"
+               max="10"
+               required>
+
+        <span th:if="${#fields.hasErrors('studentClass')}"
+              th:errors="*{studentClass}"
+              style="color: red;">
+        </span>
+
+        <label>Roll Number</label>
+        <input type="number"
+               name="rollNumber"
+               placeholder="Enter roll number"
+               min="1"
+               required>
+
+        <span th:if="${#fields.hasErrors('rollNumber')}"
+              th:errors="*{rollNumber}"
+              style="color: red;">
+        </span>
+
+        <label>Contact Number</label>
+        <input type="tel"
+               name="contact"
+               placeholder="Enter 10-digit contact number"
+               pattern="[0-9]{10}"
+               maxlength="10"
+               minlength="10"
+               title="Please enter exactly 10 digits"
+               required>
+
+        <span th:if="${#fields.hasErrors('contact')}"
+              th:errors="*{contact}"
+              style="color: red;">
+        </span>
+
+        <button type="submit" class="save-btn">
+            Save Student
+        </button>
+
+        <button type="button" class="back-btn"
+                onclick="window.location.href='/admin/students'">
+            Back
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
